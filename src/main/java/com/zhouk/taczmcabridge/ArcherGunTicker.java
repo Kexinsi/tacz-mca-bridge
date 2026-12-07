@@ -97,12 +97,12 @@ final class ArcherGunTicker {
         if (now - last < SHOOT_INTERVAL) {
             return;
         }
-        if (!living.getSensing().hasLineOfSight(target)) {
+        if (!mob.getSensing().hasLineOfSight(target)) {
             return;
         }
         LAST_SHOT.put(living.getUUID(), now);
 
-        living.getLookControl().setLookAt(target, TURN_SPEED, TURN_SPEED);
+        mob.getLookControl().setLookAt(target, TURN_SPEED, TURN_SPEED);
         float pitch = pitchTo(living, target);
         float yaw = yawTo(living, target);
 
